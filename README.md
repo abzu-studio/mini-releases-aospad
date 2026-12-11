@@ -1,4 +1,18 @@
+<div align="center">
+
 # aospad
+
+**A touch control surface for any phone, tablet or browser, served over the LAN.**<br>
+The companion app of [Agent OS](https://github.com/abzu-studio/agent-os), on its own.
+
+[![Release](https://img.shields.io/github/v/release/abzu-studio/mini-releases-aospad?label=release&color=3341c9&style=flat-square)](https://github.com/abzu-studio/mini-releases-aospad/releases/latest)
+[![Signed](https://img.shields.io/badge/builds-signed-3341c9?style=flat-square)](https://github.com/abzu-studio/agent-os/blob/main/docs/supply-chain.md#tool-releases)
+[![Rust](https://img.shields.io/badge/rust-LTO-0c1117?style=flat-square)](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aospad)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0c1117?style=flat-square)](LICENSE)
+
+[Install](#install) · [Releases](https://github.com/abzu-studio/mini-releases-aospad/releases) · [Agent OS](https://github.com/abzu-studio/agent-os) · [Issues](https://github.com/abzu-studio/agent-os/issues)
+
+</div>
 
 The Agent OS companion app: a web app the machine serves on the LAN for any
 phone, tablet or browser, added to the home screen so it opens full screen
@@ -33,19 +47,19 @@ straight to the device. Tap a hardware strip's device line for its
 device list (Default, None, every device, as in the window). Tap a preset to
 load it, hold it to save.
 
-**Task tab** ([aostop](../aostop/README.md)): the four graphs, CPU as LED
+**Task tab** ([aostop](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aostop/README.md)): the four graphs, CPU as LED
 columns, memory as a waffle, GPU as an area and the one power total as bars.
 CPU, memory and GPU show the AI agents' part in yellow, with its own number,
 and agent processes are named in yellow. Tap a graph for its processes, most first; hold a row's End to stop it, and
 again for kill -9. aospad runs `aostop --feed` only while the tab is open, so
 aostop keeps its own access to the power counters.
 
-**Bluetooth tab** ([aosblue](../aosblue/README.md)): power and Scan, your
+**Bluetooth tab** ([aosblue](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosblue/README.md)): power and Scan, your
 devices and the ones nearby. Tap one to connect or disconnect (a new one
 pairs, is trusted, then connects); hold it to forget it. Devices that need a
 code confirmed pair from the desktop panel, which holds the pairing agent.
 
-**Voice tab** ([aosvoice](../aosvoice/README.md), module `claude`): what voice is doing, the
+**Voice tab** ([aosvoice](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosvoice/README.md), module `claude`): what voice is doing, the
 conversation, and its settings (voice, hearing, Claude model, spoken or text
 replies), as the aostalk module. **Talk** starts or stops listening, as a tap
 of Super+Space.
@@ -59,7 +73,7 @@ does, and **Lock** locks the desktop, as Super+L does (unlocking takes the
 password at the desktop). Driven over Hyprland's IPC; the event socket is read only while the
 tab is open.
 
-**Music tab** (module `music`, [aosmusic](../aosmusic/README.md)): YouTube
+**Music tab** (module `music`, [aosmusic](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosmusic/README.md)): YouTube
 Music's now playing with seek, transport, like and volume. On the right:
 search, your home feed (shelves of songs, mixes and albums), Library (your
 account's playlists), Likes and Up next. Tap a song to play it with its radio;
@@ -67,28 +81,28 @@ an album or playlist opens, and its songs play on through it, as liked songs
 play on through your likes. Sign in from Library: Google's sign-in page opens
 on the desktop.
 
-**Clipboard tab** ([aosclip](../aosclip/README.md)): the desktop's clipboard
+**Clipboard tab** ([aosclip](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosclip/README.md)): the desktop's clipboard
 history, newest first, live. Tap an entry to copy it on the desktop again,
 × to forget it. Write or paste text to send it to the desktop clipboard,
 capture the desktop's focused screen, or hold to clear the history.
 
-**Palette tab** ([aospal](../aospal/README.md)): the desktop's command palette.
+**Palette tab** ([aospal](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aospal/README.md)): the desktop's command palette.
 Search apps, open windows, settings, keybinds and recent files, filter by kind,
 and tap one to run it on the desktop (a keybind is pressed there, as if typed).
 With a query, the last row asks your AI agent: it opens on the desktop with it.
 
-**Activity tab** (module `activity`, [aoslive](../aoslive/README.md)): what
+**Activity tab** (module `activity`, [aoslive](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aoslive/README.md)): what
 each AI agent session on the desktop is doing (any agent), with Allow and Deny on a
 permission request, then the notification center: tap a notification to open
 it, × to dismiss it, its action buttons, or Clear all. It follows aoslive's
 `org.agentos.Live` D-Bus interface, so the desktop and the tablet always agree.
 
-**Snapshots tab** ([snapshots](../../../docs/snapshots.md)): the system
+**Snapshots tab** ([snapshots](https://github.com/abzu-studio/agent-os/blob/main/docs/snapshots.md)): the system
 snapshots, newest first, each named by what came next ("Before pacman -Syu")
 with the packages it changed. **Take a snapshot** takes one now; it is in the
 boot menu by the time the list shows it. snapper answers for users in `wheel`.
 
-**AirDrop tab** (module `airdrop`, [aosdrop](../aosdrop/README.md)): turn
+**AirDrop tab** (module `airdrop`, [aosdrop](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aosdrop/README.md)): turn
 receiving on for 10 minutes or off, Accept or Decline what an iPhone, iPad or
 Mac sends (the same prompt as the desktop's notification), and the files and
 links received: tap one to open it on the desktop, or **AirDrop…** to send it
@@ -152,3 +166,23 @@ read and written with aosvoice's own `conf.rs`, included by path.
 opens TCP 7700 to the local network only.
 
 To turn the companion off: `systemctl --user disable --now aospad.socket`.
+
+## Install
+
+In [Agent OS](https://github.com/abzu-studio/agent-os) it is already there. On its own, on any x86-64 Linux with
+a Wayland desktop: download the latest release, check its signature against
+the Agent OS release key, and put it on your `PATH`.
+
+```sh
+u=https://github.com/abzu-studio/mini-releases-aospad/releases/latest/download
+curl -fLO $u/aospad-x86_64.tar.gz -fLO $u/SHA256SUMS -fLO $u/SHA256SUMS.sig
+curl -fLo release-signers https://raw.githubusercontent.com/abzu-studio/agent-os/main/.github/release-signers
+ssh-keygen -Y verify -f release-signers -I release@agent-os -n file -s SHA256SUMS.sig < SHA256SUMS && sha256sum -c SHA256SUMS
+tar xf aospad-x86_64.tar.gz && install -Dm755 -t ~/.local/bin aospad/aospad
+```
+
+## Source
+
+This repository is a read-only mirror of
+[`tools/crates/aospad`](https://github.com/abzu-studio/agent-os/tree/main/tools/crates/aospad), updated on every change
+to it. Issues, ideas and pull requests go to [Agent OS](https://github.com/abzu-studio/agent-os).
